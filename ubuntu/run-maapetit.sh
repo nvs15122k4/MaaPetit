@@ -16,11 +16,10 @@ cd "$APP_DIR" || exit 1
 # Giữ đồng bộ trong lúc app chạy: nếu bị ghi đè sau khi mở thì chép lại.
 (
   SYNC="$HERE/sync-to-bot.sh"
-  SRC_IF="$HERE/../interface.json"
   for _ in $(seq 30); do pgrep -f 'MaaPetit.exe' >/dev/null && break; sleep 2; done  # chờ app khởi động
   while pgrep -f 'MaaPetit.exe' >/dev/null; do
     sleep 5
-    cmp -s "$SRC_IF" "$APP_DIR/interface.json" || "$SYNC" >/dev/null 2>&1
+    grep -q "\"screencap\": \"PrintWindow\"" "$APP_DIR/interface.json" || "$SYNC" >/dev/null 2>&1
   done
 ) &
 
