@@ -21,6 +21,21 @@ cd "$APP_DIR" || exit 1
 (
   SYNC="$HERE/sync-to-bot.sh"
   for _ in $(seq 30); do pgrep -f 'MaaPetit.exe' >/dev/null && break; sleep 2; done  # chờ app khởi động
+  # Wayland/WebView2 có thể khởi động với frame trắng; thay đổi kích thước nhẹ buộc Xwayland vẽ lại.
+  if command -v xdotool >/dev/null 2>&1; then
+    sleep 5
+    for WIN in $(xdotool search --name '^MaaPetit ' 2>/dev/null); do
+      xdotool windowactivate --sync "$WIN" >/dev/null 2>&1 || true
+      GEOMETRY=$(xdotool getwindowgeometry --shell "$WIN" 2>/dev/null)
+      WIDTH=$(printf '%s\n' "$GEOMETRY" | sed -n 's/^WIDTH=//p')
+      HEIGHT=$(printf '%s\n' "$GEOMETRY" | sed -n 's/^HEIGHT=//p')
+      if [ -n "$WIDTH" ] && [ -n "$HEIGHT" ]; then
+        xdotool windowsize "$WIN" "$((WIDTH + 1))" "$((HEIGHT + 1))" >/dev/null 2>&1 || true
+        sleep 1
+        xdotool windowsize "$WIN" "$WIDTH" "$HEIGHT" >/dev/null 2>&1 || true
+      fi
+    done
+  fi
   while pgrep -f 'MaaPetit.exe' >/dev/null; do
     sleep 5
     grep -q "\"screencap\": \"PrintWindow\"" "$APP_DIR/interface.json" || "$SYNC" >/dev/null 2>&1
