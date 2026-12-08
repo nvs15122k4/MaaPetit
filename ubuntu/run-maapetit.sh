@@ -8,5 +8,20 @@ WV2="X:\\Games\\Heroic\\MaaPetit\\cache\\webview2_runtime\\Microsoft.WebView2.Fi
 
 export WINEPREFIX="$PREFIX" PATH="$WINE_BIN:$PATH" WINEDEBUG=-all WINEESYNC=0 WINEFSYNC=0
 export WEBVIEW2_BROWSER_EXECUTABLE_FOLDER="$WV2"
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"   # tính trước khi cd
 cd "$APP_DIR" || exit 1
+
+# Đồng bộ code nhánh ubuntu vào thư mục bot trước khi mở (app tự cập nhật hay ghi đè interface.json về FramePool).
+"$HERE/sync-to-bot.sh" >&2 || exit 1
+# Giữ đồng bộ trong lúc app chạy: nếu bị ghi đè sau khi mở thì chép lại.
+(
+  SYNC="$HERE/sync-to-bot.sh"
+  SRC_IF="$HERE/../interface.json"
+  for _ in $(seq 30); do pgrep -f 'MaaPetit.exe' >/dev/null && break; sleep 2; done  # chờ app khởi động
+  while pgrep -f 'MaaPetit.exe' >/dev/null; do
+    sleep 5
+    cmp -s "$SRC_IF" "$APP_DIR/interface.json" || "$SYNC" >/dev/null 2>&1
+  done
+) &
+
 exec wine 'X:\Games\Heroic\MaaPetit\MaaPetit.exe' >/dev/null 2>&1
