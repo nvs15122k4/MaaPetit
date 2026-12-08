@@ -13,6 +13,8 @@ for c in d.get("controller", []):
     if w:  # WGC (FramePool) không chạy trên Wine -> dùng PrintWindow
         w["screencap"] = "PrintWindow"
         w["screencap_fallbacks"] = ["ScreenDC", "DXGI_DesktopDup_Window"]
+# App không có sẵn tiếng Việt: trỏ khoá en_us sang vi_vn.json (đặt ngôn ngữ app là English để hiện tiếng Việt)
+d.setdefault("languages", {})["en_us"] = "resource/i18n/vi_vn.json"
 json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 PY
-echo "Đã đồng bộ code sang $APP (screencap=PrintWindow)"
+echo "Đã đồng bộ code sang $APP (screencap=PrintWindow, en_us=tiếng Việt)"

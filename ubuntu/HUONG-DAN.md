@@ -100,7 +100,13 @@ App báo cập nhật khi `version` trong `interface.json` thấp hơn bản ups
 
 Nếu lỡ bấm cài và bot lỗi ảnh đen, đóng app và chạy lại `./ubuntu/run-maapetit.sh`.
 
-## 7. Xử lý nhanh
+## 7. Tiếng Việt
+
+Giao diện app chỉ có zh-CN, zh-TW, en-US, ja-JP, ko-KR (biên dịch sẵn trong `.exe`, không thêm được tiếng Việt). Nên tên và mô tả của task/tuỳ chọn được dịch trong `resource/i18n/vi_vn.json`, và `sync-to-bot.sh` trỏ khóa `en_us` sang file này. Để hiện tiếng Việt: đặt ngôn ngữ app là **English** (Settings), rồi mở lại app.
+
+Thuật ngữ game (tên địa điểm, tính năng, nhân vật như Galactic Bazaar, Mailbox, Loomi Footprints, Elsasani, Yunguo) được giữ nguyên tiếng Anh, chỉ dịch phần diễn giải. Khi upstream thêm chuỗi mới vào `en_us.json`, bản Việt chưa có sẽ không hiện: thêm khoá đó vào `vi_vn.json`.
+
+## 8. Xử lý nhanh
 
 - Bot báo `No windows found`: bot và game không cùng wineserver. Xem lại mục "Các bước" trong `ubuntu/README.md`.
 - Cửa sổ bot trắng: kéo đổi kích thước cửa sổ.
