@@ -124,7 +124,7 @@
   "option.Nav_Mode.case.aisashani": "Chỉ dẫn đường tới Elsasani",
   "option.Nav_Mode.case.custom": "Dẫn đường tới Neighbor tuỳ chọn (nhập tên bên dưới)",
   "option.Nav_CustomNpc.label": "Tên Neighbor tuỳ chọn",
-  "option.Nav_CustomNpc.description": "Dùng khi Đích dẫn đường là Neighbor tuỳ chọn (ví dụ Yunguo, Mobai, Glenn, Rebella).",
+  "option.Nav_CustomNpc.description": "Dùng khi Đích dẫn đường là Neighbor tuỳ chọn. Nhập đúng tên hiển thị trong game; với game bản tiếng Trung hãy nhập tên Trung, ví dụ: 云果 (Yunguo), 莫白 (Mobai), 格连 (Glenn), 热贝尔 (Rebella). Mặc định 艾莎莎尼 (Elsasani).",
   "option.Nav_CustomNpc.input.npc_name.label": "Tên Neighbor",
   "option.Fishing_MaxCasts.label": "Số lần quăng cần dự kiến",
   "option.Fishing_MaxCasts.description": "Tự dừng khi đạt số lần quăng này hoặc khi ba lô đầy.",
