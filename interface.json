@@ -47,11 +47,10 @@
       "win32": {
         "class_regex": "^(UnityWndClass|UnrealWindow)$",
         "window_regex": "^\\s*(Petit\\s*Planet|星布谷地)\\s*$",
-        "screencap": "FramePool",
+        "screencap": "PrintWindow",
         "screencap_fallbacks": [
-          "DXGI_DesktopDup_Window",
           "ScreenDC",
-          "PrintWindow"
+          "DXGI_DesktopDup_Window"
         ],
         "mouse": "Seize",
         "keyboard": "Seize"
