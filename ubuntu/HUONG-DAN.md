@@ -106,7 +106,41 @@ Giao diện app chỉ có zh-CN, zh-TW, en-US, ja-JP, ko-KR (biên dịch sẵn 
 
 Thuật ngữ game (tên địa điểm, tính năng, nhân vật như Galactic Bazaar, Mailbox, Loomi Footprints, Elsasani, Yunguo) được giữ nguyên tiếng Anh, chỉ dịch phần diễn giải. Khi upstream thêm chuỗi mới vào `en_us.json`, bản Việt chưa có sẽ không hiện: thêm khoá đó vào `vi_vn.json`.
 
-## 8. Xử lý nhanh
+## 8. Bảng tra Resident Assist Manager (trợ lý thường trực)
+
+Bảng này (mở bằng F9) hiện tiếng Anh vì nằm trong `.exe`. Tra nhanh:
+
+**Exploration & Interaction** (di chuyển, tương tác)
+
+| Tên trong bảng | Tác dụng |
+| --- | --- |
+| Auto-Dialogue | Tự đẩy hội thoại và xử lý lựa chọn theo thiết lập của bạn |
+| Auto-Pickup | Nhấn F khi có gợi ý [F] Pick up / Gather / Harvest, không nói chuyện với NPC |
+| Auto-Jump | Tự nhấn Space khi gợi ý nhảy màu vàng hiện ở bên phải |
+| Auto-Eat Food | Nhấn Z khi thể lực về 0 và đã gắn đồ ăn ở ô nhanh; bỏ qua ô trống |
+
+**Gathering & Activities** (thu thập, hoạt động)
+
+| Tên trong bảng | Tác dụng |
+| --- | --- |
+| Auto-Reel Fishing | Tự kéo cá khi cá cắn sau khi bạn quăng tay; có bảo vệ dây căng đỏ, chạy được ở nền |
+| Auto-Clamming | Tự bấm chuột trái khi cầm kẹp bắt nghêu (Clamming Tongs) và gợi ý bắt màu vàng hiện ra |
+| Auto-Bug Catching | Tự bấm chuột trái khi cầm vợt bắt côn trùng (Bug Net) và gợi ý bướm màu vàng hiện ra |
+| Auto-Rhythm Challenge | Nhìn động tác người dẫn trong Alai Stage Rhythm Challenge và bấm lại A/W/D đúng nhịp |
+| Cooking Assist | Nhấn Esc để bỏ qua đoạn phim nấu ăn và màn hình Item Obtained, không di chuyển chuột |
+
+**UI Auto-Claim** (tự nhận thưởng khi bạn mở trang)
+
+| Tên trong bảng | Tác dụng |
+| --- | --- |
+| Footprints Auto-Claim | Khi mở Loomi Footprints, tự nhận các mốc đang hiện và thưởng vòng hằng ngày |
+| Encyclopedia Auto-Claim | Khi mở Encyclopedia, tự nhận huy hiệu quà màu cam và thưởng mốc |
+
+Các nút: **Master** bật/tắt toàn bộ; **Disable Group** tắt cả nhóm; **Reset Defaults** về mặc định; **Disable All** tắt hết; **Done** đóng bảng. Thay đổi được lưu ngay và các công tắc đang bật có hiệu lực tức thì.
+
+Auto-Clamming và Auto-Bug Catching cần đang cầm đúng dụng cụ mới chạy.
+
+## 9. Xử lý nhanh
 
 - Bot báo `No windows found`: bot và game không cùng wineserver. Xem lại mục "Các bước" trong `ubuntu/README.md`.
 - Cửa sổ bot trắng: kéo đổi kích thước cửa sổ.
