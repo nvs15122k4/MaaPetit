@@ -8,6 +8,10 @@ WV2="X:\\Games\\Heroic\\MaaPetit\\cache\\webview2_runtime\\Microsoft.WebView2.Fi
 
 export WINEPREFIX="$PREFIX" PATH="$WINE_BIN:$PATH" WINEDEBUG=-all WINEESYNC=0 WINEFSYNC=0
 export WEBVIEW2_BROWSER_EXECUTABLE_FOLDER="$WV2"
+# Laptop 2 GPU: dồn render sang NVIDIA để iGPU Intel (i915) không bị treo máy khi chạy lâu (USE_NVIDIA=0 để tắt).
+if [ "${USE_NVIDIA:-1}" = 1 ]; then
+  export __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia __VK_LAYER_NV_optimus=NVIDIA_only
+fi
 HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"   # tính trước khi cd
 cd "$APP_DIR" || exit 1
 
