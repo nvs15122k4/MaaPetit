@@ -12,6 +12,11 @@ export WEBVIEW2_BROWSER_EXECUTABLE_FOLDER="$WV2"
 if [ "${USE_NVIDIA:-1}" = 1 ]; then
   export __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia __VK_LAYER_NV_optimus=NVIDIA_only
 fi
+# WebView2 giao diện app: tiến trình GPU của Chromium chạy phần mềm trong Wine, ngốn ~40% CPU và làm UI "Not responding".
+# Tắt GPU cho riêng WebView2 (UI nhẹ, không ảnh hưởng game/bot). WV2_GPU=1 để bật lại.
+if [ "${WV2_GPU:-0}" != 1 ]; then
+  export WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS="--disable-gpu --disable-gpu-compositing --disable-background-timer-throttling"
+fi
 HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"   # tính trước khi cd
 cd "$APP_DIR" || exit 1
 
