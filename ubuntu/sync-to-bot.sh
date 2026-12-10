@@ -3,7 +3,11 @@
 SRC="$(cd "$(dirname "$0")/.." && pwd)"
 APP="${APP_DIR:-$HOME/Games/Heroic/MaaPetit}"
 [ -d "$APP" ] || { echo "Không thấy $APP"; exit 1; }
-rsync -a "$SRC"/{agent,tasks,resource,options,ai} "$SRC/interface.json" "$APP/"
+rsync -a "$SRC"/{tasks,resource,options,ai} "$SRC/interface.json" "$APP/"
+# Mã agent Python: trong bản Windows nằm ở python/Lib/site-packages/maapetit (nguồn: src/maapetit)
+if [ -d "$SRC/src/maapetit" ] && [ -d "$APP/python/Lib/site-packages" ]; then
+  rsync -a --delete --exclude '__pycache__' "$SRC/src/maapetit/" "$APP/python/Lib/site-packages/maapetit/"
+fi
 python3 - "$APP/interface.json" <<'PY'
 import json, sys
 p = sys.argv[1]
