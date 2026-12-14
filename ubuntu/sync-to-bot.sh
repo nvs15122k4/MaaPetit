@@ -19,6 +19,9 @@ for c in d.get("controller", []):
         w["screencap_fallbacks"] = ["ScreenDC", "DXGI_DesktopDup_Window"]
 # App không có sẵn tiếng Việt: trỏ khoá en_us sang vi_vn.json (đặt ngôn ngữ app là English để hiện tiếng Việt)
 d.setdefault("languages", {})["en_us"] = "resource/i18n/vi_vn.json"
+# Tắt tự cập nhật: không có github/mirrorchyan_rid thì app bỏ qua kiểm tra cập nhật. Tự cập nhật bằng git fetch/rebase + build.
+d.pop("github", None)
+d.pop("mirrorchyan_rid", None)
 json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 PY
 echo "Đã đồng bộ code sang $APP (screencap=PrintWindow, en_us=tiếng Việt)"
