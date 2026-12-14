@@ -136,6 +136,8 @@ export async function checkForSilentUpdate(force = false): Promise<void> {
     || ['downloading', 'completed'].includes(state.downloadStatus)
     || ['installing', 'completed'].includes(state.installStatus)
   ) {
+    // 手动触发时不能静默返回，否则用户点击后看不到任何反应
+    if (force && state.updateCheckLoading) toast.info(i18n.t('mirrorChyan.checking'));
     return;
   }
   if (!force && Date.now() - lastBackgroundCheck < 60_000) {
@@ -155,6 +157,10 @@ export async function checkForSilentUpdate(force = false): Promise<void> {
       projectName: project.name,
     });
     const current = useAppStore.getState();
+    if (force && !result) toast.error(i18n.t('mirrorChyan.checkFailed'));
+    else if (force && result && !result.hasUpdate && !result.githubError) {
+      toast.success(i18n.t('mirrorChyan.upToDate', { version: result.versionName }));
+    }
     if (
       !result
       || current.mirrorChyanSettings.channel !== channel
@@ -167,7 +173,10 @@ export async function checkForSilentUpdate(force = false): Promise<void> {
     if (result.hasUpdate && result.downloadUrl) {
       await startUpdateDownload(result);
     }
-  } catch { /* background failures are visible in settings, never as an unsolicited popup */ }
+  } catch {
+    // 后台失败不弹窗；手动检查必须给出反馈
+    if (force) toast.error(i18n.t('mirrorChyan.checkFailed'));
+  }
   finally {
     state.setUpdateCheckLoading(false);
   }
