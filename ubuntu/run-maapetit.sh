@@ -43,7 +43,7 @@ cd "$APP_DIR" || exit 1
   fi
   while pgrep -f 'MaaPetit.exe' >/dev/null; do
     sleep 5
-    grep -q "\"screencap\": \"PrintWindow\"" "$APP_DIR/interface.json" || "$SYNC" >/dev/null 2>&1
+    { grep -q "\"screencap\": \"PrintWindow\"" "$APP_DIR/interface.json" && ! grep -q '"mirrorchyan_rid"' "$APP_DIR/interface.json"; } || "$SYNC" >/dev/null 2>&1
   done
 ) &
 
