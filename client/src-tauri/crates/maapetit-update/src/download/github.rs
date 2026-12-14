@@ -274,6 +274,29 @@ pub(crate) async fn get_github_releases_with_pat(
             }
         }
     }
+    // API 被限流（匿名每小时 60 次，按 IP 共享）时，改走不计入 API 配额的
+    // releases.atom + SHA256SUMS 兜底，否则自动更新会一直卡在「限流」状态。
+    if official_repository && matches!(direct_error, Some(GitHubFetchError::RateLimited { .. })) {
+        match fetch_latest_release_without_api(
+            &owner,
+            &repo,
+            proxy_url.as_deref(),
+            custom_mirrors.as_deref(),
+            custom_mirrors_only.unwrap_or(false),
+        )
+        .await
+        {
+            Ok(Some(release)) => {
+                info!(
+                    "[检查更新] GitHub API 限流，已通过 releases.atom 兜底: {}",
+                    release.tag_name
+                );
+                return Ok(vec![release]);
+            }
+            Ok(None) => {}
+            Err(message) => warn!("[检查更新] 限流兜底失败: {message}"),
+        }
+    }
     // GitHub 是免费线路的主线路，优先把它的结构化错误（尤其限流）返回给前端。
     if let Some(error) = direct_error {
         return Err(error);
@@ -406,6 +429,50 @@ async fn fetch_releases(
         .map_err(|e| GitHubFetchError::InvalidResponse {
             message: format!("版本索引无效: {e}"),
         })
+}
+
+/// 从 `releases.atom`（普通网页订阅，不占用 API 配额）取最新 tag，再用 SHA256SUMS 还原发布信息。
+async fn fetch_latest_release_without_api(
+    owner: &str,
+    repo: &str,
+    proxy_url: Option<&str>,
+    custom_mirrors: Option<&[String]>,
+    custom_mirrors_only: bool,
+) -> Result<Option<GitHubRelease>, String> {
+    let client = build_http_client(
+        proxy_url,
+        std::time::Duration::from_secs(8),
+        std::time::Duration::from_secs(15),
+        None,
+    )?;
+    let feed = client
+        .get(format!("https://github.com/{owner}/{repo}/releases.atom"))
+        .send()
+        .await
+        .and_then(|r| r.error_for_status())
+        .map_err(|e| e.without_url().to_string())?
+        .text()
+        .await
+        .map_err(|e| e.without_url().to_string())?;
+    let marker = format!("/{owner}/{repo}/releases/tag/");
+    let Some(start) = feed.find(&marker) else {
+        return Ok(None);
+    };
+    let tag: String = feed[start + marker.len()..]
+        .chars()
+        .take_while(|c| c.is_ascii_alphanumeric() || "-._".contains(*c))
+        .collect();
+    fetch_release_from_sha256sums(
+        owner,
+        repo,
+        &tag,
+        proxy_url,
+        Sha256SumsScope::AllSources {
+            custom_mirrors,
+            custom_mirrors_only,
+        },
+    )
+    .await
 }
 
 pub(super) enum Sha256SumsScope<'a> {
