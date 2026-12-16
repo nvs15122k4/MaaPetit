@@ -308,7 +308,7 @@ function ClassicFishingOverlay({ config, stats, nowTick, setConfig, toggleClickT
   );
 
   const bgAlpha = Math.max(0.45, Math.min(0.95, config.opacity > 1 ? config.opacity / 100 : config.opacity));
-  // 以主窗口实时下发的挂机态为准，避免旧账本异常退出残留的 status="running" 让抬头一直卡在「挂机中」
+  // Lấy trạng thái treo máy do cửa sổ chính gửi xuống theo thời gian thực làm chuẩn, tránh status="running" còn sót từ sổ cũ thoát bất thường khiến tiêu đề kẹt mãi ở "挂机中"
   const isLive = config.fishingActive;
 
   // 鱼种双栏（列优先，使左栏自然排布金/紫稀有鱼、右栏排布普通鱼）

@@ -66,10 +66,10 @@ function classifyIslandTask(
 }
 
 /**
- * 判断当前是否处于自动钓鱼挂机流程中。
+ * Xác định hiện có đang trong luồng treo máy câu cá tự động hay không.
  *
- * 不把「常驻辅助 → 自动提竿」算作钓鱼挂机：常驻辅助开关在退出钓鱼甚至关闭游戏后仍保持开启，
- * 若计入会导致「仅钓鱼挂机时显示」无法自动隐藏、且悬浮窗抬头一直停在「挂机中」。
+ * Không tính "Hỗ trợ thường trực → Tự động kéo cần" là treo máy câu cá: công tắc hỗ trợ thường trực vẫn bật sau khi thoát câu cá, thậm chí sau khi tắt game,
+ * nếu tính vào thì "chỉ hiện khi treo máy câu cá" không tự ẩn được, và tiêu đề cửa sổ nổi kẹt mãi ở "挂机中".
  */
 interface FishingTaskState {
   instances: ReadonlyArray<Pick<Instance, 'id' | 'isRunning' | 'selectedTasks' | 'activeRunId'>>;
@@ -154,7 +154,7 @@ function findIslandActivity(
       continue;
     }
 
-    // 首次点击开始后后端状态尚未回推前，以队列首个启用任务为准
+    // Sau lần bấm bắt đầu đầu tiên, khi backend chưa đẩy trạng thái về, lấy tác vụ đầu tiên đang bật trong hàng đợi làm chuẩn
     const firstEnabledTask = inst.selectedTasks.find((task) => task.enabled);
     if (firstEnabledTask) {
       const scene = classifyIslandTask(firstEnabledTask, taskEntriesByName);

@@ -1024,17 +1024,17 @@ class FishingStatsMultiAccountUidTests(unittest.TestCase):
             root = Path(tmp)
             tracker = fs_mod.FishingSessionTracker("coastal", root=root, min_flush_interval_s=0.0)
 
-            # 模拟巡海/绕桥钓鱼：普通上鱼不递增 new_catches，仅通过 sync(catches=...) 同步总数
+            # Mô phỏng câu cá tuần biển/vòng qua cầu: cá bình thường không tăng new_catches, chỉ đồng bộ tổng qua sync(catches=...)
             tracker.sync(casts=3, catches=3, fish={"沙丁鱼": 3})
             self.assertEqual(tracker.catches, 3)
             self.assertEqual(tracker.new_catches, 0)
 
-            # 显式同时传 catches 和 new_catches 时，两者应独立生效、互不覆盖
+            # Khi truyền đồng thời catches và new_catches, hai giá trị phải có hiệu lực độc lập, không ghi đè nhau
             tracker.sync(casts=5, catches=5, new_catches=1, fish={"沙丁鱼": 4, "花尾燕魟": 1})
             self.assertEqual(tracker.catches, 5)
             self.assertEqual(tracker.new_catches, 1)
 
-            # 结束结算传入 catches 时，也不应把 new_catches 改写成总上鱼数
+            # Khi chốt kết quả có truyền catches, cũng không được sửa new_catches thành tổng số cá
             tracker.finish(status="completed", casts=6, catches=6, fish={"沙丁鱼": 5, "花尾燕魟": 1})
             doc = json.loads(fs_mod.stats_path(root).read_text(encoding="utf-8"))
             self.assertEqual(doc["totals"]["total_catches"], 6)
