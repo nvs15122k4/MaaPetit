@@ -1,1 +1,1 @@
-- (常驻辅助) 新增默认关闭的「辅助制作」开关，在手工图桌确认制作后自动按 Esc 跳过制作动画，并在「制作完成」页点击「继续制作」回到列表，仅在经过制作页后触发，不误伤其他过场。 @architect9331
+- (Hỗ trợ thường trực) Thêm công tắc "Hỗ trợ chế tạo" mặc định tắt: sau khi xác nhận chế tạo ở bàn chế tác thủ công sẽ tự nhấn Esc bỏ qua hoạt ảnh chế tạo, và ở trang "制作完成" bấm "继续制作" để về danh sách; chỉ kích hoạt sau khi đã qua trang chế tạo, không ảnh hưởng các cảnh chuyển khác. @architect9331

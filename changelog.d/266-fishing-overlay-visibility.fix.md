@@ -1,1 +1,1 @@
-- (钓鱼悬浮窗) 修复开启常驻辅助的「自动提竿」或本地统计残留未结算记录时，钓鱼悬浮窗退出挂机后仍一直显示「挂机中」且「仅钓鱼挂机时显示」不生效的问题。 @orikami048
+- (Cửa sổ nổi câu cá) Sửa lỗi khi bật "Tự động kéo cần" của hỗ trợ thường trực hoặc thống kê cục bộ còn bản ghi chưa chốt, cửa sổ nổi câu cá vẫn hiện "挂机中" sau khi thoát treo máy và tùy chọn "chỉ hiện khi treo máy câu cá" không có tác dụng. @orikami048

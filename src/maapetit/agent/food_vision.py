@@ -374,14 +374,14 @@ def _confirm_miracle_food_dialog(
 
 def _log_overeat_dismissed(runtime: Any, *, is_miracle: bool, via_escape: bool) -> None:
     if is_miracle:
-        action = "已按 Esc 取消" if via_escape else "已自动取消"
+        action = "Đã nhấn Esc để hủy" if via_escape else "Đã tự động hủy"
         runtime.log(
-            f"检测到奇迹美味料理的食用确认框，{action}避免误食（请将快捷栏 [Z] 更换为普通料理）。",
+            f"Phát hiện hộp xác nhận ăn món Kỳ Tích Mỹ Vị. {action} để tránh ăn nhầm (hãy đổi phím tắt [Z] sang món thường).",
             detail=False,
         )
         return
-    action = "已按 Esc 取消并继续" if via_escape else "已自动取消并继续"
-    runtime.log(f"检测到「还不是很饿」的进食确认框，{action}。", detail=True)
+    action = "Đã nhấn Esc để hủy và tiếp tục" if via_escape else "Đã tự động hủy và tiếp tục"
+    runtime.log(f"Phát hiện hộp xác nhận ăn \"chưa đói lắm\". {action}.", detail=True)
 
 
 def _dismiss_overeat_confirm_detailed(

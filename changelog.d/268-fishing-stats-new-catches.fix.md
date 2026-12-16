@@ -1,1 +1,1 @@
-- (渔获统计) 修复自动钓鱼同步总上鱼数时意外覆盖「新图鉴」计数，导致每钓上一条鱼都被记成新图鉴的问题。 @orikami048
+- (Thống kê cá câu) Sửa lỗi khi tự động câu cá đồng bộ tổng số cá đã vô tình ghi đè bộ đếm "Sách minh họa mới", khiến mỗi con cá câu được đều bị tính là mục sách minh họa mới. @orikami048

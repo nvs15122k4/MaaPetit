@@ -76,8 +76,8 @@ export const explorationFeatures = [
   {
     key: 'AssistCrafting',
     category: 'activity' as ExplorationCategory,
-    label: '辅助制作',
-    description: '手工制作确认后自动按 Esc 跳过制作动画并点「继续制作」回到图桌列表，不误伤其他过场。',
+    label: 'Hỗ trợ chế tạo',
+    description: 'Sau khi xác nhận chế tạo thủ công, tự động nhấn Esc bỏ qua hoạt ảnh chế tạo và bấm "继续制作" để quay về danh sách bàn chế tác, không ảnh hưởng các cảnh chuyển khác.',
     defaultValue: false,
   },
   {

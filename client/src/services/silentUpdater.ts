@@ -136,7 +136,7 @@ export async function checkForSilentUpdate(force = false): Promise<void> {
     || ['downloading', 'completed'].includes(state.downloadStatus)
     || ['installing', 'completed'].includes(state.installStatus)
   ) {
-    // 手动触发时不能静默返回，否则用户点击后看不到任何反应
+    // Khi kích hoạt thủ công không được trả về im lặng, nếu không người dùng bấm xong sẽ không thấy phản hồi nào
     if (force && state.updateCheckLoading) toast.info(i18n.t('mirrorChyan.checking'));
     return;
   }
@@ -174,7 +174,7 @@ export async function checkForSilentUpdate(force = false): Promise<void> {
       await startUpdateDownload(result);
     }
   } catch {
-    // 后台失败不弹窗；手动检查必须给出反馈
+    // Lỗi chạy nền thì không hiện popup; kiểm tra thủ công phải có phản hồi
     if (force) toast.error(i18n.t('mirrorChyan.checkFailed'));
   }
   finally {

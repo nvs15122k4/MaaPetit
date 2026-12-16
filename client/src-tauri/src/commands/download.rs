@@ -567,8 +567,8 @@ pub(crate) async fn get_github_releases_with_pat(
             }
         }
     }
-    // API 被限流（匿名每小时 60 次，按 IP 共享）时，改走不计入 API 配额的
-    // releases.atom + SHA256SUMS 兜底，否则自动更新会一直卡在「限流」状态。
+    // API bị giới hạn tốc độ (ẩn danh 60 lượt/giờ, dùng chung theo IP) thì chuyển sang
+    // phương án dự phòng releases.atom + SHA256SUMS (không tính vào hạn mức API), nếu không tự động cập nhật sẽ kẹt mãi ở trạng thái "bị giới hạn".
     if official_repository
         && matches!(direct_error, Some(GitHubFetchError::RateLimited { .. }))
     {
@@ -582,11 +582,11 @@ pub(crate) async fn get_github_releases_with_pat(
         .await
         {
             Ok(Some(release)) => {
-                info!("[检查更新] GitHub API 限流，已通过 releases.atom 兜底: {}", release.tag_name);
+                info!("[Kiểm tra cập nhật] GitHub API bị giới hạn, đã dùng releases.atom dự phòng: {}", release.tag_name);
                 return Ok(vec![release]);
             }
             Ok(None) => {}
-            Err(message) => warn!("[检查更新] 限流兜底失败: {message}"),
+            Err(message) => warn!("[Kiểm tra cập nhật] Dự phòng khi bị giới hạn thất bại: {message}"),
         }
     }
     // GitHub 是免费线路的主线路，优先把它的结构化错误（尤其限流）返回给前端。
@@ -723,7 +723,7 @@ async fn fetch_releases(
         })
 }
 
-/// 从 `releases.atom`（普通网页订阅，不占用 API 配额）取最新 tag，再用 SHA256SUMS 还原发布信息。
+/// Lấy tag mới nhất từ `releases.atom` (nguồn cấp web thường, không tốn hạn mức API), rồi dùng SHA256SUMS để khôi phục thông tin phát hành.
 async fn fetch_latest_release_without_api(
     owner: &str,
     repo: &str,

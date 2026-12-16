@@ -1619,7 +1619,7 @@ class Exploration(Runtime):
             from maapetit.agent.crafting_vision import CraftingSkipController, CraftingVision
             self._crafting_vision = CraftingVision(skip_vision=self._cooking_vision)
             if not self._crafting_vision.ready:
-                self.log("缺少辅助制作识别模板（resource/image/exploration/craft_*.png），辅助制作将跳过。")
+                self.log("Thiếu mẫu nhận diện hỗ trợ chế tạo (resource/image/exploration/craft_*.png), sẽ bỏ qua hỗ trợ chế tạo.")
                 crafting_on = False
             else:
                 craft_ctrl = CraftingSkipController(
@@ -1721,7 +1721,7 @@ class Exploration(Runtime):
         if cooking_on:
             enabled_desc.append("辅助做菜（过场按 Esc 跳过，展示与获得物品页点击安全空白处并自动归位鼠标，防误按 Esc 退界面）")
         if crafting_on:
-            enabled_desc.append("辅助制作（识别手工制作页后按 Esc 跳过制作动画并点击「继续制作」回到列表，不误伤其他过场）")
+            enabled_desc.append("Hỗ trợ chế tạo (nhận diện trang chế tác thủ công rồi nhấn Esc bỏ qua hoạt ảnh chế tạo và bấm \"继续制作\" để về danh sách, không ảnh hưởng các cảnh chuyển khác)")
         if footprints_on:
             enabled_desc.append("足迹手册自动领取（打开足迹手册时自动领取常驻与每日绕圈奖励）")
         if encyclopedia_on:
@@ -2624,12 +2624,12 @@ class Exploration(Runtime):
                                 schedule.cooldowns["crafting"] = decision.cooldown
                                 if crafting_clicks == 1 or crafting_clicks % 10 == 0:
                                     stage_labels = {
-                                        "skip": "按 Esc 跳过制作动画",
-                                        "continue": "点击「继续制作」返回图桌列表",
+                                        "skip": "Nhấn Esc để bỏ qua hoạt ảnh chế tạo",
+                                        "continue": "Bấm \"继续制作\" để quay về danh sách bàn chế tác",
                                     }
                                     stage = stage_labels.get(decision.kind, decision.kind)
                                     self.log(
-                                        f"辅助制作已触发 {crafting_clicks} 次（最近状态：{stage}，score={decision.primary_score:.2f}/{decision.secondary_score:.2f}）。",
+                                        f"Hỗ trợ chế tạo đã kích hoạt {crafting_clicks} lần (trạng thái gần nhất: {stage}, score={decision.primary_score:.2f}/{decision.secondary_score:.2f}).",
                                         detail=True,
                                     )
                     schedule.checked("crafting", wall_time.monotonic(), acted=craft_acted)

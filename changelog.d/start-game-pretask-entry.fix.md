@@ -1,1 +1,1 @@
-- (启动游戏) 修复 Windows 客户端找不到启动游戏预任务入口、导致任务队列以退出码 2 提前中止的问题。 @Kimor4h
+- (Khởi động game) Sửa lỗi client Windows không tìm thấy điểm vào tiền tác vụ khởi động game, khiến hàng đợi tác vụ bị dừng sớm với mã thoát 2. @Kimor4h

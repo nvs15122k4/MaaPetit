@@ -94,7 +94,7 @@ describe('fishing overlay visibility & active detection', () => {
       makeTask('t-close', 'close_game', true),
     ]);
 
-    // 刚点击开始尚未收到后端状态时，首任务是领邮件，不应提前弹出钓鱼悬浮窗
+    // Vừa bấm bắt đầu, chưa nhận trạng thái từ backend, tác vụ đầu là nhận thư nên không được hiện cửa sổ nổi câu cá sớm
     expect(
       isFishingOverlayActive({
         quickFishingStatus: 'idle',
@@ -104,7 +104,7 @@ describe('fishing overlay visibility & active detection', () => {
       }),
     ).toBe(false);
 
-    // 领邮件执行中
+    // Đang nhận thư
     expect(
       isFishingOverlayActive({
         quickFishingStatus: 'idle',
@@ -116,7 +116,7 @@ describe('fishing overlay visibility & active detection', () => {
       }),
     ).toBe(false);
 
-    // 领邮件刚结束，即将进入钓鱼任务
+    // Vừa nhận thư xong, sắp vào tác vụ câu cá
     expect(
       isFishingOverlayActive({
         quickFishingStatus: 'idle',
@@ -128,7 +128,7 @@ describe('fishing overlay visibility & active detection', () => {
       }),
     ).toBe(true);
 
-    // 钓鱼任务执行中
+    // Tác vụ câu cá đang chạy
     expect(
       isFishingOverlayActive({
         quickFishingStatus: 'idle',
@@ -140,7 +140,7 @@ describe('fishing overlay visibility & active detection', () => {
       }),
     ).toBe(true);
 
-    // 钓鱼已结束，进入关闭游戏阶段时立即退出挂机态
+    // Câu cá đã kết thúc, khi vào giai đoạn tắt game thì thoát ngay trạng thái treo máy
     expect(
       isFishingOverlayActive({
         quickFishingStatus: 'idle',
@@ -152,7 +152,7 @@ describe('fishing overlay visibility & active detection', () => {
       }),
     ).toBe(false);
 
-    // 全部任务终态但 isRunning 尚未回落的一帧也应返回 false
+    // Khung hình mà mọi tác vụ đã ở trạng thái cuối nhưng isRunning chưa hạ xuống cũng phải trả về false
     expect(
       isFishingOverlayActive({
         quickFishingStatus: 'idle',
@@ -180,7 +180,7 @@ describe('fishing overlay visibility & active detection', () => {
       }),
     ).toBe(true);
 
-    // 未勾选但被单任务触发运行的钓鱼任务同样生效
+    // Tác vụ câu cá không được tích chọn nhưng được kích hoạt chạy riêng lẻ cũng có hiệu lực
     const singleRunInstance = makeInstance('inst-single', true, [
       makeTask('t-fish', 'custom_task', false, '自定义钓鱼'),
     ]);
