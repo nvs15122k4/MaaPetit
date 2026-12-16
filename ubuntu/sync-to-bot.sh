@@ -1,6 +1,7 @@
 #!/bin/bash
 # Đồng bộ code sang thư mục bot, rồi vá interface.json cho Wine (không sửa file trong repo, tránh xung đột khi rebase).
-SRC="$(cd "$(dirname "$0")/.." && pwd)"
+[ -f "$HOME/.config/maapetit-ubuntu.env" ] && . "$HOME/.config/maapetit-ubuntu.env"
+SRC="${SRC_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"   # SRC_DIR: nguồn tasks/resource khác (vd. worktree của một tag)
 APP="${APP_DIR:-$HOME/Games/Heroic/MaaPetit}"
 [ -d "$APP" ] || { echo "Không thấy $APP"; exit 1; }
 rsync -a "$SRC"/{tasks,resource,options,ai} "$SRC/interface.json" "$APP/"
